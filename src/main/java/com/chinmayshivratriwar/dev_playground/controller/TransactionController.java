@@ -48,4 +48,28 @@ public class TransactionController {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Error processing transaction: " + e.getMessage());
         }
     }
+
+    @GetMapping("/get-all-transactions")
+    public ResponseEntity<?> getAllTransactions() {
+        try {
+            long start = System.currentTimeMillis();
+            var transactions = transactionService.getAllTransactions();
+            long end = System.currentTimeMillis();
+            return ResponseEntity.ok("Time taken to fetch transactions: " + (end - start) + " ms\nTransactions: " + transactions);
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Error fetching transactions: " + e.getMessage());
+        }
+    }
+
+    @GetMapping("/get-all-transactions/ES")
+    public ResponseEntity<?> getAllTransactionsES() {
+        try {
+            long start = System.currentTimeMillis();
+            var transactions = transactionService.getAllTransactionsES();
+            long end = System.currentTimeMillis();
+            return ResponseEntity.ok("Time taken to fetch transactions: " + (end - start) + " ms\nTransactions: " + transactions);
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Error fetching transactions: " + e.getMessage());
+        }
+    }
 }

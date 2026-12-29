@@ -8,10 +8,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
-import java.util.List;
-import java.util.Optional;
-import java.util.Random;
-import java.util.UUID;
+import java.util.*;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -140,6 +137,26 @@ public class TransactionService {
 
         System.out.println("Seeded 1000 random transactions successfully with ExecutorService!");
         return "Seeded 1000 random transactions successfully with ExecutorService!";
+    }
+
+    public List<TransactionTable> getAllTransactions() {
+        List<TransactionTable> transactions =transactionRepository.findAll();
+        for (TransactionTable transaction : transactions) {
+            System.out.println(transaction);
+        }
+        return List.of(); // Return an empty list as the actual transactions are printed
+    }
+
+    public List<TransactionTable> getAllTransactionsES() {
+        ExecutorService executorService = Executors.newFixedThreadPool(10);
+        executorService.submit(() -> {
+            List<TransactionTable> transactions = transactionRepository.findAll();
+            for (TransactionTable transaction : transactions) {
+                System.out.println(transaction);
+            }
+        });
+        executorService.shutdown();
+        return List.of(); // Return an empty list as the actual transactions are printed asynchronously
     }
 }
 
